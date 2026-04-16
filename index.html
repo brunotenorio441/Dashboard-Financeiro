@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finança — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Syne:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">finança</span>
+      </div>
+
+      <nav class="nav">
+        <a href="#" class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">▦</span> Dashboard
+        </a>
+        <a href="#" class="nav-item" data-view="transacoes">
+          <span class="nav-icon">≡</span> Transações
+        </a>
+        <a href="#" class="nav-item" data-view="nova">
+          <span class="nav-icon">+</span> Nova
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-limpar" id="btn-limpar">Limpar dados</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- VIEW: DASHBOARD -->
+      <div class="view active" id="view-dashboard">
+        <header class="page-header">
+          <div>
+            <p class="page-sub">Olá, seja bem-vindo 👋</p>
+            <h1 class="page-title">Resumo financeiro</h1>
+          </div>
+          <div class="header-date" id="header-date"></div>
+        </header>
+
+        <!-- CARDS -->
+        <div class="cards-grid">
+          <div class="card card-saldo">
+            <div class="card-label">Saldo atual</div>
+            <div class="card-value" id="card-saldo">R$ 0,00</div>
+            <div class="card-trend" id="card-saldo-trend"></div>
+          </div>
+          <div class="card card-receita">
+            <div class="card-label">Total de receitas</div>
+            <div class="card-value" id="card-receitas">R$ 0,00</div>
+            <div class="card-pill">este mês</div>
+          </div>
+          <div class="card card-despesa">
+            <div class="card-label">Total de despesas</div>
+            <div class="card-value" id="card-despesas">R$ 0,00</div>
+            <div class="card-pill">este mês</div>
+          </div>
+        </div>
+
+        <!-- CHART + BREAKDOWN -->
+        <div class="mid-grid">
+          <div class="panel panel-chart">
+            <div class="panel-header">
+              <span class="panel-title">Fluxo mensal</span>
+              <div class="chart-legend">
+                <span class="legend-dot receita"></span> Receitas
+                <span class="legend-dot despesa"></span> Despesas
+              </div>
+            </div>
+            <div class="chart-area" id="chart-area">
+              <canvas id="chart-canvas"></canvas>
+            </div>
+          </div>
+
+          <div class="panel panel-breakdown">
+            <div class="panel-header">
+              <span class="panel-title">Por categoria</span>
+            </div>
+            <div class="breakdown-list" id="breakdown-list">
+              <div class="empty-state">Nenhum dado ainda</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RECENT TRANSACTIONS -->
+        <div class="panel panel-recent">
+          <div class="panel-header">
+            <span class="panel-title">Transações recentes</span>
+            <a href="#" class="ver-todas" data-view="transacoes">Ver todas →</a>
+          </div>
+          <div class="tx-list" id="tx-recentes">
+            <div class="empty-state">Nenhuma transação ainda. <a href="#" data-view="nova">Adicione uma!</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW: TRANSAÇÕES -->
+      <div class="view" id="view-transacoes">
+        <header class="page-header">
+          <div>
+            <p class="page-sub">Histórico completo</p>
+            <h1 class="page-title">Transações</h1>
+          </div>
+          <div class="filter-bar">
+            <select id="filtro-tipo" class="filter-select">
+              <option value="todos">Todos</option>
+              <option value="receita">Receitas</option>
+              <option value="despesa">Despesas</option>
+            </select>
+            <select id="filtro-cat" class="filter-select">
+              <option value="todos">Categorias</option>
+            </select>
+          </div>
+        </header>
+
+        <div class="panel">
+          <div class="tx-list" id="tx-todas">
+            <div class="empty-state">Nenhuma transação encontrada.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW: NOVA TRANSAÇÃO -->
+      <div class="view" id="view-nova">
+        <header class="page-header">
+          <div>
+            <p class="page-sub">Registrar movimentação</p>
+            <h1 class="page-title">Nova transação</h1>
+          </div>
+        </header>
+
+        <div class="form-container">
+          <div class="tipo-toggle">
+            <button class="tipo-btn active" id="btn-receita" data-tipo="receita">
+              <span>↑</span> Receita
+            </button>
+            <button class="tipo-btn" id="btn-despesa" data-tipo="despesa">
+              <span>↓</span> Despesa
+            </button>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>Descrição</label>
+              <input type="text" id="input-desc" placeholder="Ex: Salário, Aluguel, Mercado..." />
+            </div>
+
+            <div class="form-group">
+              <label>Valor (R$)</label>
+              <input type="number" id="input-valor" placeholder="0,00" min="0" step="0.01" />
+            </div>
+
+            <div class="form-group">
+              <label>Categoria</label>
+              <select id="input-cat">
+                <option value="salario">Salário</option>
+                <option value="freelance">Freelance</option>
+                <option value="investimento">Investimento</option>
+                <option value="moradia">Moradia</option>
+                <option value="alimentacao">Alimentação</option>
+                <option value="transporte">Transporte</option>
+                <option value="saude">Saúde</option>
+                <option value="lazer">Lazer</option>
+                <option value="educacao">Educação</option>
+                <option value="outros">Outros</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Data</label>
+              <input type="date" id="input-data" />
+            </div>
+
+            <div class="form-group">
+              <label>Nota (opcional)</label>
+              <input type="text" id="input-nota" placeholder="Observação..." />
+            </div>
+          </div>
+
+          <button class="btn-salvar" id="btn-salvar">
+            Salvar transação
+          </button>
+
+          <div class="form-feedback" id="form-feedback"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
